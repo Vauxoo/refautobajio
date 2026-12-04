@@ -27,6 +27,8 @@ class SaleOrder(models.Model):
     x_studio_fecha_entrega = fields.Date(string="Fecha de entrega", store=True)
     x_studio_ubicacion_mkt = fields.Char(string="Ubicación Mkt", store=True)
     x_studio_folio_az = fields.Char(string="Folio AZ", store=True)
+    x_studio_iniciativa_mkt = fields.Char(string="Iniciativa MKT", store=True)
+    x_studio_facturas_az = fields.One2many('x_facturas_az', 'x_studio_orden_de_venta', string="Facturas AZ")
 
 
 
