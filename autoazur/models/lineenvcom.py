@@ -19,3 +19,25 @@ class Lineenvcom(models.Model):
         for record in self:
             if record.x_studio_cantidad:
                 record.x_studio_subtotal = record.x_studio_cantidad * record.x_studio_precio_unitario
+
+class Facturasaz(models.Model):
+    _name = 'x_facturas_az'
+    _description = 'x_facturas_az'
+
+    x_name = fields.Char(string="Folio", store=True)
+    x_studio_orden_de_venta = fields.Many2one('sale.order', string="Orden de Venta", store=True)
+    x_studio_documento = fields.Selection([
+        ('factura', 'factura'),
+        ('nota_credito', 'nota_credito'),],
+        string="Documento", default=False, store=True)
+    x_studio_origen = fields.Selection([
+        ('AZ', 'AZ'),
+        ('MP', 'MP'), ],
+        string="Origen", default=False, store=True)
+    x_studio_tipo = fields.Selection([
+        ('pdf', 'pdf'),
+        ('xml', 'xml'), ],
+        string="Tipo", default=False, store=True)
+    x_studio_status = fields.Char(string="Status", store=True)
+    x_studio_archivo_filename = fields.Char(string='Nombre del Archivo')
+    x_studio_archivo = fields.Binary(string="Archivo", filename='x_studio_archivo_filename', store=True)
