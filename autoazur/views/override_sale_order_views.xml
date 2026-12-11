@@ -39,7 +39,7 @@
                         </group>
                         <separator string="Facturas AZ"/>
                     <field name="x_studio_facturas_az" widget="section_and_note_one2many">
-                            <list editable="bottom">
+                            <tree editable="bottom">
                             <field optional="show" name="x_name"/>
                             <field optional="show" name="x_studio_documento"/>
                             <field optional="show" name="x_studio_origen"/>
@@ -51,7 +51,7 @@
                                 <field optional="show" name="x_studio_status"/>
 
 
-                            </list>
+                            </tree>
                         </field>
                     </page>
 
